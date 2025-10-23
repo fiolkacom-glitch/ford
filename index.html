@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автомобили Ford | Сравнение моделей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, #003478, #0055a4);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav li {
+            margin: 0 1.2rem;
+        }
+        
+        nav a {
+            color: #003478;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+        
+        nav a:hover {
+            background-color: #003478;
+            color: white;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2.5rem;
+            padding: 2.5rem;
+            transition: transform 0.3s;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #003478;
+            margin-bottom: 1.8rem;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 0.8rem;
+            font-size: 1.8rem;
+        }
+        
+        figure {
+            text-align: center;
+            margin: 2rem 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        
+        figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.5s;
+        }
+        
+        figure:hover img {
+            transform: scale(1.03);
+        }
+        
+        figcaption {
+            margin-top: 0.8rem;
+            font-style: italic;
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.8rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        th {
+            background-color: #003478;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        
+        tr:hover {
+            background-color: #f0f7ff;
+        }
+        
+        aside {
+            background: linear-gradient(to right, #f0f7ff, #e6f2ff);
+            padding: 1.8rem;
+            border-radius: 8px;
+            margin: 1.8rem 0;
+            border-left: 4px solid #003478;
+        }
+        
+        details {
+            margin: 1.2rem 0;
+            border: 1px solid #eaeaea;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 1rem;
+            background-color: #f5f8ff;
+            transition: background-color 0.3s;
+            color: #003478;
+        }
+        
+        summary:hover {
+            background-color: #e6f2ff;
+        }
+        
+        details[open] summary {
+            background-color: #e6f2ff;
+        }
+        
+        details div {
+            padding: 1.2rem;
+        }
+        
+        blockquote {
+            border-left: 4px solid #003478;
+            padding-left: 1.5rem;
+            margin: 1.8rem 0;
+            font-style: italic;
+            color: #555;
+            background-color: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+        
+        .comparison-item {
+            background-color: #f5f8ff;
+            padding: 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid #e6f2ff;
+        }
+        
+        .comparison-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        footer {
+            background: linear-gradient(to right, #003478, #0055a4);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2.5rem;
+            background: linear-gradient(to right, #ffffff, #f5f8ff);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #003478, #0055a4);
+        }
+        
+        .intro h2 {
+            color: #003478;
+            border-bottom: none;
+            margin-bottom: 1.2rem;
+        }
+        
+        .intro p {
+            max-width: 800px;
+            margin: 0 auto 1.8rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .model-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .model-button {
+            background: linear-gradient(to right, #003478, #0055a4);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .model-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(to right, #002a5e, #004a8f);
+        }
+        
+        .ford-logo {
+            width: 120px;
+            margin-bottom: 1rem;
+        }
+        
+        .highlight {
+            background-color: #e6f2ff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #003478;
+        }
+        
+        .spec-highlight {
+            background-color: #003478;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .model-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .model-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="ford-logo">
+            <svg viewBox="0 0 100 40" width="120" height="48" fill="white">
+                <path d="M30,10 L70,10 L70,30 L30,30 Z" stroke="white" stroke-width="2" fill="none"/>
+                <text x="50" y="25" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="white">FORD</text>
+            </svg>
+        </div>
+        <h1>Автомобили Ford</h1>
+        <p>Сравнение характеристик популярных моделей</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#focus">Ford Focus</a></li>
+            <li><a href="#kuga">Ford Kuga</a></li>
+            <li><a href="#mondeo">Ford Mondeo</a></li>
+            <li><a href="#comparison">Сравнительная таблица</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <div class="intro">
+            <h2>Добро пожаловать на сайт сравнения автомобилей Ford</h2>
+            <p>Ford — американский производитель автомобилей с более чем 100-летней историей. Компания известна своими инновационными решениями, надежностью и доступностью автомобилей. На этой странице вы найдете подробную информацию о трех популярных моделях Ford: Focus, Kuga и Mondeo.</p>
+            
+            <div class="model-buttons">
+                <button class="model-button" onclick="scrollToSection('focus')">Ford Focus</button>
+                <button class="model-button" onclick="scrollToSection('kuga')">Ford Kuga</button>
+                <button class="model-button" onclick="scrollToSection('mondeo')">Ford Mondeo</button>
+            </div>
+        </div>
+        
+        <section id="focus">
+            <h2>Ford Focus</h2>
+            
+            <figure>
+                <img src="https://avatars.mds.yandex.net/get-autoru-vos/11396317/cbeeb7d13a342502db98adf65be065c6/1200x900" alt="Ford Focus">
+                <figcaption>Ford Focus - компактный автомобиль с отличной управляемостью</figcaption>
+            </figure>
+            
+            <p>Ford Focus — компактный автомобиль, выпускаемый с 1998 года. Модель известна своей превосходной управляемостью, современным дизайном и передовыми технологиями. Focus предлагает отличное соотношение цены и качества в своем классе.</p>
+            
+            <table>
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Значение</th>
+                </tr>
+                <tr>
+                    <td>Тип двигателя</td>
+                    <td>Бензиновый EcoBoost</td>
+                </tr>
+                <tr>
+                    <td>Объем двигателя</td>
+                    <td>1.0 л / 1.5 л</td>
+                </tr>
+                <tr>
+                    <td>Мощность</td>
+                    <td>125 - 182 л.с.</td>
+                </tr>
+                <tr>
+                    <td>Расход топлива</td>
+                    <td>5.8 л/100 км (смешанный цикл)</td>
+                </tr>
+                <tr>
+                    <td>Тип КПП</td>
+                    <td>Механическая / Автоматическая</td>
+                </tr>
+                <tr>
+                    <td>Количество передач</td>
+                    <td>6</td>
+                </tr>
+                <tr>
+                    <td>Габариты (Д×Ш×В)</td>
+                    <td>4378 × 1825 × 1455 мм</td>
+                </tr>
+                <tr>
+                    <td>Объем багажника</td>
+                    <td>375 л</td>
+                </tr>
+                <tr>
+                    <td>Разгон до 100 км/ч</td>
+                    <td>8.9 сек</td>
+                </tr>
+                <tr>
+                    <td>Максимальная скорость</td>
+                    <td>215 км/ч</td>
+                </tr>
+                <tr>
+                    <td>Начальная цена</td>
+                    <td>1 650 000 руб.</td>
+                </tr>
+                <tr>
+                    <td>Гарантийный срок</td>
+                    <td>3 года или 100 000 км</td>
+                </tr>
+            </table>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div>
+                    <p>Ford Focus оснащен следующими системами безопасности:</p>
+                    <ul>
+                        <li>ABS (антиблокировочная система)</li>
+                        <li>ESP (система курсовой устойчивости)</li>
+                        <li>7 подушек безопасности</li>
+                        <li>Система помощи при старте в гору</li>
+                        <li>Система предупреждения о столкновении</li>
+                        <li>Система распознавания дорожных знаков</li>
+                        <li>Система помощи при движении по полосе</li>
+                    </ul>
+                </div>
+            </details>
+            
+            <details>
+                <summary>Дополнительные характеристики</summary>
+                <div>
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <h3>Мультимедиа</h3>
+                            <p>SYNC 4 с 8-дюймовым экраном</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h3>Тормозная система</h3>
+                            <p>Дисковые тормоза на всех колесах</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h3>Дата выпуска модели</h3>
+                            <time datetime="2022-09-15">Сентябрь 2022</time>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            
+            <aside>
+                <h3>Интересный факт</h3>
+                <p>Ford Focus стал первым автомобилем в своем классе, получившим престижную награду "Европейский автомобиль года" в 1999 году, а затем снова в 2019 году.</p>
+            </aside>
+            
+            <blockquote>
+                "Ford Focus - это эталон управляемости в классе компактных автомобилей. Отличная подвеска, точное рулевое управление и современные технологии делают его одним из лучших предложений на рынке."
+                <footer>- Автообозреватель журнала "За рулем"</footer>
+            </blockquote>
+        </section>
+        
+        <section id="kuga">
+            <h2>Ford Kuga</h2>
+            
+            <figure>
+                <img src="https://autocarexport.by/wp-content/uploads/2024/07/ford-kuga.jpg" alt="Ford Kuga">
+                <figcaption>Ford Kuga - компактный кроссовер с просторным салоном</figcaption>
+            </figure>
+            
+            <p>Ford Kuga — компактный кроссовер, выпускаемый с 2008 года. Модель сочетает в себе комфорт седана, практичность универсала и проходимость внедорожника. Kuga предлагает просторный салон, современные технологии и экономичные двигатели.</p>
+            
+            <table>
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Значение</th>
+                </tr>
+                <tr>
+                    <td>Тип двигателя</td>
+                    <td>Бензиновый EcoBoost / Дизельный EcoBlue</td>
+                </tr>
+                <tr>
+                    <td>Объем двигателя</td>
+                    <td>1.5 л / 2.0 л</td>
+                </tr>
+                <tr>
+                    <td>Мощность</td>
+                    <td>120 - 190 л.с.</td>
+                </tr>
+                <tr>
+                    <td>Расход топлива</td>
+                    <td>6.2 л/100 км (смешанный цикл)</td>
+                </tr>
+                <tr>
+                    <td>Тип КПП</td>
+                    <td>Механическая / Автоматическая</td>
+                </tr>
+                <tr>
+                    <td>Количество передач</td>
+                    <td>6</td>
+                </tr>
+                <tr>
+                    <td>Габариты (Д×Ш×В)</td>
+                    <td>4620 × 1880 × 1670 мм</td>
+                </tr>
+                <tr>
+                    <td>Объем багажника</td>
+                    <td>526 л</td>
+                </tr>
+                <tr>
+                    <td>Разгон до 100 км/ч</td>
+                    <td>9.5 сек</td>
+                </tr>
+                <tr>
+                    <td>Максимальная скорость</td>
+                    <td>195 км/ч</td>
+                </tr>
+                <tr>
+                    <td>Начальная цена</td>
+                    <td>2 200 000 руб.</td>
+                </tr>
+                <tr>
+                    <td>Гарантийный срок</td>
+                    <td>3 года или 100 000 км</td>
+                </tr>
+            </table>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div>
+                    <p>Ford Kuga оснащен следующими системами безопасности:</p>
+                    <ul>
+                        <li>ABS (антиблокировочная система)</li>
+                        <li>ESP (система курсовой устойчивости)</li>
+                        <li>8 подушек безопасности</li>
+                        <li>Система контроля слепых зон</li>
+                        <li>Система предупреждения о столкновении</li>
+                        <li>Адаптивный круиз-контроль</li>
+                        <li>Система помощи при парковке</li>
+                    </ul>
+                </div>
+            </details>
+            
+            <details>
+                <summary>Дополнительные характеристики</summary>
+                <div>
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <h3>Мультимедиа</h3>
+                            <p>SYNC 4 с 12-дюймовым экраном</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h3>Тормозная система</h3>
+                            <p>Дисковые тормоза на всех колесах</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h3>Дата выпуска модели</h3>
+                            <time datetime="2023-03-10">Март 2023</time>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            
+            <aside>
+                <h3>Интересный факт</h3>
+                <p>Ford Kuga стал первым автомобилем марки, предлагающим подключаемый гибридный двигатель в Европе, что позволило ему преодолевать до 50 км только на электротяге.</p>
+            </aside>
+            
+            <blockquote>
+                "Kuga - это идеальный выбор для семьи, ценящей комфорт и практичность. Просторный салон, современные системы помощи водителю и экономичные двигатели делают его одним из лучших кроссоверов в своем классе."
+                <footer>- Эксперт автомобильного портала "Auto.ru"</footer>
+            </blockquote>
+        </section>
+        
+        <section id="mondeo">
+            <h2>Ford Mondeo</h2>
+            
+            <figure>
+                <img src="https://autosalon.by/catalog/wp-content/uploads/2025/04/23454697-1024x768.jpg" alt="Ford Mondeo">
+                <figcaption>Ford Mondeo - бизнес-седан с элегантным дизайном</figcaption>
+            </figure>
+            
+            <p>Ford Mondeo — среднеразмерный автомобиль бизнес-класса, выпускаемый с 1993 года. Mondeo известен своим сбалансированным характером, комфортом и передовыми технологиями. Модель предлагает просторный салон, отличную шумоизоляцию и плавность хода.</p>
+            
+            <table>
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Значение</th>
+                </tr>
+                <tr>
+                    <td>Тип двигателя</td>
+                    <td>Бензиновый EcoBoost / Дизельный EcoBlue</td>
+                </tr>
+                <tr>
+                    <td>Объем двигателя</td>
+                    <td>1.5 л / 2.0 л</td>
+                </tr>
+                <tr>
+                    <td>Мощность</td>
+                    <td>150 - 240 л.с.</td>
+                </tr>
+                <tr>
+                    <td>Расход топлива</td>
+                    <td>6.5 л/100 км (смешанный цикл)</td>
+                </tr>
+                <tr>
+                    <td>Тип КПП</td>
+                    <td>Автоматическая</td>
+                </tr>
+                <tr>
+                    <td>Количество передач</td>
+                    <td>8</td>
+                </tr>
+                <tr>
+                    <td>Габариты (Д×Ш×В)</td>
+                    <td>4870 × 1850 × 1480 мм</td>
+                </tr>
+                <tr>
+                    <td>Объем багажника</td>
+                    <td>500 л</td>
+                </tr>
+                <tr>
+                    <td>Разгон до 100 км/ч</td>
+                    <td>7.8 сек</td>
+                </tr>
+                <tr>
+                    <td>Максимальная скорость</td>
+                    <td>240 км/ч</td>
+                </tr>
+                <tr>
+                    <td>Начальная цена</td>
+                    <td>2 500 000 руб.</td>
+                </tr>
+                <tr>
+                    <td>Гарантийный срок</td>
+                    <td>3 года или 100 000 км</td>
+                </tr>
+            </table>
+            
+            <details>
+                <summary>Системы безопасности</summary>
+                <div>
+                    <p>Ford Mondeo оснащен следующими системами безопасности:</p>
+                    <ul>
+                        <li>ABS (антиблокировочная система)</li>
+                        <li>ESP (система курсовой устойчивости)</li>
+                        <li>9 подушек безопасности</li>
+                        <li>Система контроля усталости водителя</li>
+                        <li>Система предупреждения о столкновении</li>
+                        <li>Адаптивный круиз-контроль</li>
+                        <li>Система помощи при движении по полосе</li>
+                        <li>Система распознавания пешеходов</li>
+                    </ul>
+                </div>
+            </details>
+            
+            <details>
+                <summary>Дополнительные характеристики</summary>
+                <div>
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <h3>Мультимедиа</h3>
+                            <p>SYNC 4 с 12-дюймовым экраном</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h3>Тормозная система</h3>
+                            <p>Дисковые тормоза на всех колесах</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h3>Дата выпуска модели</h3>
+                            <time datetime="2023-06-20">Июнь 2023</time>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            
+            <aside>
+                <h3>Интересный факт</h3>
+                <p>Ford Mondeo стал первым автомобилем в Европе, получившим пятизвездочный рейтинг безопасности Euro NCAP в 1993 году, установив новый стандарт безопасности для автомобилей своего класса.</p>
+            </aside>
+            
+            <blockquote>
+                "Mondeo - это автомобиль, который не нуждается в представлении. Десятилетия совершенствования сделали его одним из самых сбалансированных предложений в бизнес-классе с отличным сочетанием комфорта, динамики и технологий."
+                <footer>- Главный редактор журнала "Авторевю"</footer>
+            </blockquote>
+        </section>
+        
+        <section id="comparison">
+            <h2>Сравнительная таблица характеристик</h2>
+            
+            <table>
+                <colgroup>
+                    <col style="width: 20%">
+                    <col style="width: 26%">
+                    <col style="width: 27%">
+                    <col style="width: 27%">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Характеристика</th>
+                        <th>Ford Focus</th>
+                        <th>Ford Kuga</th>
+                        <th>Ford Mondeo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Тип двигателя</td>
+                        <td>Бензиновый EcoBoost</td>
+                        <td>Бензиновый / Дизельный</td>
+                        <td>Бензиновый / Дизельный</td>
+                    </tr>
+                    <tr>
+                        <td>Мощность</td>
+                        <td>125 - 182 л.с.</td>
+                        <td>120 - 190 л.с.</td>
+                        <td>150 - 240 л.с.</td>
+                    </tr>
+                    <tr>
+                        <td>Расход топлива</td>
+                        <td>5.8 л/100 км</td>
+                        <td>6.2 л/100 км</td>
+                        <td>6.5 л/100 км</td>
+                    </tr>
+                    <tr>
+                        <td>Тип КПП</td>
+                        <td>Механическая / Автоматическая</td>
+                        <td>Механическая / Автоматическая</td>
+                        <td>Автоматическая</td>
+                    </tr>
+                    <tr>
+                        <td>Габариты (Д×Ш×В)</td>
+                        <td>4378 × 1825 × 1455 мм</td>
+                        <td>4620 × 1880 × 1670 мм</td>
+                        <td>4870 × 1850 × 1480 мм</td>
+                    </tr>
+                    <tr>
+                        <td>Объем багажника</td>
+                        <td>375 л</td>
+                        <td>526 л</td>
+                        <td>500 л</td>
+                    </tr>
+                    <tr>
+                        <td>Разгон до 100 км/ч</td>
+                        <td>8.9 сек</td>
+                        <td>9.5 сек</td>
+                        <td>7.8 сек</td>
+                    </tr>
+                    <tr>
+                        <td>Максимальная скорость</td>
+                        <td>215 км/ч</td>
+                        <td>195 км/ч</td>
+                        <td>240 км/ч</td>
+                    </tr>
+                    <tr>
+                        <td>Начальная цена</td>
+                        <td>1 650 000 руб.</td>
+                        <td>2 200 000 руб.</td>
+                        <td>2 500 000 руб.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Автомобили Ford. Все права защищены.</p>
+            <p>Официальный сайт: <a href="https://www.ford.com/local/detroit-ann-arbor-troy/incentives-offers/?model=Ranger&leadsource=fdaf-paidsearch&searchid=22396598388|181016135961|kwd-444188101082&fcid=pse_22396598388_google&ef_id=CjwKCAjwpOfHBhAxEiwAm1SwEjaWqyFwmPgv57FCRu7kcOpy44yhNhTFCpeYizMT_KxQlEeJ2ElkdhoC6n0QAvD_BwE:G:s&s_kwcid=AL!2519!3!743608024543!b!!g!!ford%20ranger%20price&gclsrc=aw.ds&gad_source=1&gad_campaignid=22396598388&gclid=CjwKCAjwpOfHBhAxEiwAm1SwEjaWqyFwmPgv57FCRu7kcOpy44yhNhTFCpeYizMT_KxQlEeJ2ElkdhoC6n0QAvD_BwE" style="color: #a8d0ff;">www.ford.com</a></p>
+        </div>
+    </footer>
+    
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
